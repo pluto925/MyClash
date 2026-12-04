@@ -386,8 +386,8 @@ const baseGroups = [
   {
     name: '手动选择',
     baseOption: selectBaseOption,
-    includeAll: true,
     direct: true,
+    includeAll: true
     icon: `${iconBaseUrl}Static.svg`,
   },
   {
