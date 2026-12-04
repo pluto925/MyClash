@@ -2253,6 +2253,7 @@ function main(config) {
     'strict-route': true,
     'auto-redirect': true,
     'auto-detect-interface': true,
+    'congestion-controller': 'bbr3',
     'dns-hijack': ['any:53', 'tcp://any:53'],
   };
 
