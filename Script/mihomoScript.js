@@ -1231,17 +1231,17 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     Object.assign(finalRuleProviders, svc.providers || {});
 
     const groupProxies = svc.includeAll
-      ? [...allProxiesNames]
-      : svc.reject
-        ? ['REJECT', 'REJECT-DROP', 'PASS']
-        : [
-            '默认代理',
-            ...customGroupNames,
-            ...baseGroupNames,
-            ...groupNamesOfSelect,
-            ...(addAllNodesToServiceGroupsEnabled ? allProxiesNames : []),
-            ...(svc.direct ? ['直连'] : []),
-          ];
+  ? [...allProxiesNames, ...(svc.direct ? ['直连'] : [])]
+  : svc.reject
+    ? ['REJECT', 'REJECT-DROP', 'PASS']
+    : [
+        '默认代理',
+        ...customGroupNames,
+        ...baseGroupNames,
+        ...groupNamesOfSelect,
+        ...(addAllNodesToServiceGroupsEnabled ? allProxiesNames : []),
+        ...(svc.direct ? ['直连'] : []),
+      ];
 
     const selected = groupProxies.includes(svc.defaultSelected) ? svc.defaultSelected : undefined;
 
