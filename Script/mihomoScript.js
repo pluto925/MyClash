@@ -53,7 +53,7 @@ const ruleOptionsEnable = {
   美国: true, // 美国地区策略组
   新加坡: true, // 新加坡地区策略组
   台湾: true, // 台湾地区策略组
-  韩国: false, // 韩国地区策略组
+  韩国: true, // 韩国地区策略组
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
@@ -64,7 +64,7 @@ const ruleOptionsEnable = {
   分流组添加所有节点: false, // 是否为分流策略组添加所有节点
   过滤低倍率节点: false, // 是否过滤低倍率节点
   过滤高倍率节点: false, // 是否过滤高倍率节点
-  过滤非地区节点: true, // 是否过滤非地区节点
+  过滤非地区节点: false, // 是否过滤非地区节点
   屏蔽代理QUIC流量: false, // 是否屏蔽非国内目标的 QUIC 流量
   代理IPV4优先: false, // 是否将订阅节点统一为 IPv4 优先（与“代理IPV6优先”同时开启时不生效）
   代理IPV6优先: false, // 是否将订阅节点统一为 IPv6 优先（与“代理IPV4优先”同时开启时不生效）
@@ -386,6 +386,7 @@ const baseGroups = [
   {
     name: '手动选择',
     baseOption: selectBaseOption,
+    direct: true
     includeAll: true,
     icon: `${iconBaseUrl}Static.svg`,
   },
